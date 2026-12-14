@@ -1,323 +1,139 @@
-# Parallel Matrix Multiplication — Performance Study
+# Parallel and GPU Computing Laboratory
 
-[![Course](https://img.shields.io/badge/Course-Parallel%20%26%20GPU%20Computing-blue.svg)](#)
-[![Workload](https://img.shields.io/badge/Matrix-4000x4000-orange.svg)](#)
-[![Technologies](https://img.shields.io/badge/Technologies-OpenMP%20%7C%20MPI%20%7C%20CUDA-green.svg)](#)
-[![Status](https://img.shields.io/badge/Status-Completed-brightgreen.svg)](#)
+[![Course](https://img.shields.io/badge/Course-Parallel%20%26%20GPU%20Computing-2457A7)](https://github.com/sammed027/PGC_lab)
+[![Experiments](https://img.shields.io/badge/Experiments-7-6D4CBB)](./)
+[![Languages](https://img.shields.io/badge/Languages-C%20%7C%20CUDA%20%7C%20Python-16865C)](./)
+[![Documentation](https://img.shields.io/badge/Documentation-Expanded-success)](./)
 
-## 📌 Overview
+## 1. Introduction
 
-This project presents a performance study of **4000 × 4000 matrix multiplication** using different computing approaches.
+This repository contains the practical work completed for the **Parallel and GPU Computing Laboratory**. The experiments move from conventional sequential execution to shared-memory parallelism, distributed-memory processing, GPU acceleration, synchronization, memory-system behaviour and GPU-based neural-network computation.
 
-The same mathematical workload is implemented using:
+The central theme of the laboratory is understanding how computational work can be divided among multiple execution units, how those units communicate and coordinate, and how the underlying memory hierarchy influences performance. Each experiment combines implementation or simulation with execution, output validation and interpretation of measured behaviour.
 
-* **Sequential CPU execution**
-* **OpenMP shared-memory parallelism**
-* **MPI distributed-memory processing**
-* **CUDA GPU acceleration**
+The repository is organized so that each experiment can be studied independently. Its README explains the problem, theoretical background, implementation approach, commands, recorded observations and limitations. Source code is stored alongside the corresponding experiment wherever it is available.
 
-The objective is to understand how different parallel computing architectures affect execution time, speedup, communication overhead, and overall computational performance.
+## 2. Objectives of the laboratory
 
----
+- Understand the difference between sequential, shared-memory, distributed-memory and GPU execution models.
+- Implement and examine matrix multiplication as a common computational workload.
+- Learn how OpenMP threads divide loop iterations and share addressable memory.
+- Understand MPI ranks, message passing and collective communication.
+- Explore CUDA kernels, thread-level parallelism and host/device data movement.
+- Identify race conditions and apply suitable synchronization primitives.
+- Study cache-coherence protocols, false sharing and NUMA memory locality.
+- Implement basic neural-network forward-pass operations on a GPU.
+- Validate program output and interpret execution-time measurements carefully.
 
-## 🎯 Project Objectives
+## 3. Experiment index
 
-The main goals of this project are:
+| No. | Experiment | Main topics | Detailed record |
+|:--:|---|---|---|
+| 01 | Sequential Matrix Multiplication | CPU baseline, nested loops, complexity, timing | [Experiment 1](Experiment_1/README.md) |
+| 02 | OpenMP Matrix Multiplication | Shared-memory model, threads, loop scheduling | [Experiment 2](Experiment_2/README.md) |
+| 03 | MPI Matrix Multiplication and Message Passing | Distributed memory, ranks, broadcast, scatter, gather, send/receive | [Experiment 3](Experiment_3/README.md) |
+| 04 | CUDA Matrix Multiplication | GPU kernels, memory transfers, kernel and total timing | [Experiment 4](Experiment_4/README.md) |
+| 05 | Synchronization Mechanisms | Race conditions, critical sections, atomics, barriers, semaphores and locks | [Experiment 5](Experiment_5/README.md) |
+| 06 | Cache Coherence, False Sharing and NUMA | MSI/MESI/MOESI, cache lines, padding, memory locality | [Experiment 6](Experiment_6/README.md) |
+| 07 | Neural Network Layers with CUDA | Matrix multiplication, bias, ReLU, sigmoid and CPU/GPU validation | [Experiment 7](Experiment_7/README.md) |
 
-1. Implement matrix multiplication using sequential and parallel approaches.
-2. Compare CPU, multi-threaded, distributed, and GPU-based execution.
-3. Verify that every implementation produces the same numerical result.
-4. Measure execution time and calculate speedup.
-5. Study the overhead introduced by MPI communication and CUDA memory transfers.
-6. Understand the practical benefits of different parallel computing models.
-
----
-
-## 🧮 Problem Definition
-
-For this experiment, two square matrices are used:
-
-**A = 4000 × 4000**
-
-**B = 4000 × 4000**
-
-The resulting matrix is calculated as:
+## 4. Repository organization
 
 ```text
-C = A × B
+PGC_lab/
+├── README.md
+├── Experiment_1/
+│   ├── README.md
+│   └── src/
+├── Experiment_2/
+│   ├── README.md
+│   └── src/
+├── Experiment_3/
+│   ├── README.md
+│   └── src/
+├── Experiment_4/
+│   └── README.md
+├── Experiment_5/
+│   ├── README.md
+│   └── src/
+├── Experiment_6/
+│   ├── README.md
+│   └── src/
+└── Experiment_7/
+    ├── README.md
+    └── neural_network.cu
 ```
 
-Each element of the output matrix is calculated using:
+Each experiment folder is intended to contain its own documentation and implementation files. Experiment 4 currently preserves its recorded lab details but does not yet contain the original CUDA source file; this is explicitly documented in that experiment's README.
+
+## 5. Technology and tools
+
+| Technology | Role in the laboratory |
+|---|---|
+| C | Sequential algorithms, shared-memory examples and systems programming |
+| GCC | Compiling C programs |
+| OpenMP | Creating and coordinating shared-memory threads |
+| POSIX threads and semaphores | Thread-level concurrency and synchronization |
+| MPI / Open MPI | Communication among independent processes |
+| CUDA / NVCC | Writing and compiling GPU kernels |
+| Python | Simulating cache-coherence protocol behaviour |
+| Ubuntu / Linux tools | Compilation, execution and system inspection |
+| VMware virtual machine | Providing a Linux environment for selected practicals |
+
+The exact requirements vary by experiment. A compiler or library being installed does not automatically mean that the host has the hardware required to execute a particular workload. For example, CUDA kernel execution requires a supported NVIDIA GPU, a compatible driver and the CUDA Toolkit.
+
+## 6. General workflow followed
+
+1. **Understand the problem:** identify the input, expected output and computational operation.
+2. **Study the execution model:** determine whether work runs sequentially, across threads, across processes or on a GPU.
+3. **Prepare the environment:** verify the compiler, runtime and hardware prerequisites.
+4. **Compile or launch:** use the commands provided in the experiment record.
+5. **Validate correctness:** compare the output with the expected value or CPU reference where available.
+6. **Measure performance:** record the measured region and the timing method.
+7. **Interpret the result:** consider parallel overhead, memory bandwidth, communication and hardware configuration.
+8. **Document evidence:** retain genuine terminal output, relevant system details and screenshots from the actual run.
+
+## 7. Performance terminology
+
+**Execution time** is the time taken by the measured portion of a program. It is meaningful only when the timed region is clearly identified.
+
+**Speedup** compares a reference execution with a parallel or accelerated execution:
 
 ```text
-C[i][j] = Σ A[i][k] × B[k][j]
+Speedup = Reference execution time / Parallel execution time
 ```
 
-Both input matrices contain `1.0` in every position. Therefore, the expected value for every element of `C` is:
+**Parallel efficiency** indicates how effectively the available processing units contribute:
 
 ```text
-C[i][j] = 4000.00
+Efficiency = Speedup / Number of processing units
 ```
 
-This provides a simple and deterministic way to verify correctness across all implementations.
+**Kernel time** measures GPU kernel execution without necessarily including host/device data transfers. **End-to-end time** includes the phases explicitly measured by the program, such as memory copies, kernel launches and synchronization. These values should not be compared as though they measure the same work.
+
+## 8. General observations across the experiments
+
+The experiments illustrate that parallelism is not simply a matter of adding more threads or processors. Work must be divided in a way that avoids unnecessary dependencies, shared data must be accessed safely, and communication or memory-transfer overhead must be considered. A parallel implementation can produce the correct result but still provide limited speedup if the workload is constrained by memory bandwidth, synchronization or process communication.
+
+The matrix multiplication experiments provide a useful progression: a sequential implementation establishes the reference computation, OpenMP distributes work among threads, MPI distributes work among processes, and CUDA maps computation to GPU execution units. Later experiments examine the coordination and memory-system issues that influence such implementations.
+
+## 9. Reproducibility and academic integrity
+
+Recorded timings are observations from the hardware and software environments described in the experiment records. They are not guaranteed performance targets. Re-running a program on a different processor, GPU, virtual machine, compiler version or thread configuration may produce different results.
+
+For a fair comparison:
+- Use the same input dimensions and initialization across compared implementations.
+- State the number of threads or MPI processes used.
+- Identify whether timing includes setup, communication and memory transfers.
+- Run multiple trials when possible and report the measurement method.
+- Preserve the actual program output and do not edit screenshots to imply a result that was not produced.
+- Clearly distinguish recorded historical results from newly reproduced measurements.
+
+## 10. Learning outcomes
+
+On completion of these practicals, the learner should be able to explain the major parallel execution models, implement basic parallel workloads, select synchronization mechanisms for shared data, describe cache-coherence behaviour, identify false sharing, interpret a constrained NUMA environment and validate GPU computations against a CPU reference.
 
 ---
 
-## ⚙️ Implemented Approaches
-
-### 1. Sequential CPU
-
-The sequential version performs matrix multiplication using three nested loops.
-
-```text
-A → CPU → C
-```
-
-* Single-threaded execution
-* Traditional `O(N³)` algorithm
-* Used as the baseline for speedup calculations
-
----
-
-### 2. OpenMP
-
-OpenMP is used to distribute matrix multiplication work among multiple CPU threads.
-
-```text
-           ┌─ Thread 1
-           ├─ Thread 2
-A × B ─────┼─ Thread 3 → C
-           ├─ Thread 4
-           └─ ...
-```
-
-The implementation uses OpenMP parallel loops with **8 CPU threads**.
-
----
-
-### 3. MPI
-
-MPI distributes the computation across multiple processes running on separate Ubuntu virtual machines.
-
-The experiment uses a **4-node/rank setup**:
-
-```text
-                Master
-                  │
-        ┌─────────┼─────────┐
-        ↓         ↓         ↓
-     Worker1   Worker2   Worker3
-```
-
-The communication process includes:
-
-* `MPI_Scatter` — distributes portions of matrix A
-* `MPI_Bcast` — sends matrix B to all processes
-* `MPI_Gather` — collects the calculated portions of C
-
-Each MPI process handles a portion of the matrix.
-
----
-
-### 4. CUDA
-
-CUDA is used to execute the matrix multiplication on an NVIDIA GPU.
-
-The computation is organized using CUDA's grid and block execution model:
-
-* **Grid:** 250 × 250 blocks
-* **Block:** 16 × 16 threads
-* **Logical GPU threads:** 16,000,000
-
-This allows a large number of matrix calculations to be performed concurrently.
-
----
-
-## 📊 Performance Results
-
-| Approach   | Architecture       |       Resources | Execution Time |  Speedup |
-| ---------- | ------------------ | --------------: | -------------: | -------: |
-| Sequential | Single CPU         |        1 thread |       244.12 s |    1.00× |
-| OpenMP     | Shared-memory CPU  |       8 threads |        30.83 s |    7.92× |
-| MPI        | Distributed system |         4 ranks |        92.98 s |    2.63× |
-| CUDA       | NVIDIA GPU         | GPU parallelism |        0.165 s | 1479.48× |
-
-All implementations produced the expected verification value:
-
-```text
-C[0][0] = 4000.00
-```
-
-The recorded benchmark results show the significant performance difference between sequential execution and massively parallel GPU execution.
-
----
-
-## 📈 Performance Visualization
-
-The repository includes performance graphs comparing:
-
-* Execution time
-* Speedup
-* CPU vs GPU performance
-
-Add your generated graphs inside the `images/` directory and reference them as follows:
-
-```markdown
-![Performance Comparison](images/performance_comparison_charts.png)
-```
-
-The original experiment includes separate execution-time and speedup visualizations.
-
----
-
-## 📁 Project Structure
-
-```text
-Parallel-Matrix-Multiplication/
-│
-├── src/
-│   ├── sequential/
-│   │   └── matrix_sequential.c
-│   │
-│   ├── openmp/
-│   │   └── matrix_openmp.c
-│   │
-│   ├── mpi/
-│   │   ├── matrix_mpi.c
-│   │   └── mpi_send_recv.c
-│   │
-│   └── cuda/
-│       └── matrix_cuda.cu
-│
-├── images/
-│   ├── sequential_result.png
-│   ├── openmp_htop.png
-│   ├── mpi_ping.png
-│   ├── mpi_send_recv.png
-│   ├── mpi_result.png
-│   ├── performance_comparison_charts.png
-│   ├── execution_time_chart.png
-│   └── speedup_chart.png
-│
-└── README.md
-```
-
-The source files correspond to the four implementations and the MPI communication test used in the experiment.
-
----
-
-## 🔬 Performance Analysis
-
-### Sequential Execution
-
-The sequential implementation provides the reference execution time against which the parallel implementations are compared.
-
-### OpenMP Execution
-
-OpenMP reduces execution time by dividing the workload among multiple CPU threads. Since the threads share the same memory space, communication between threads is relatively straightforward.
-
-### MPI Execution
-
-MPI allows the workload to be distributed across multiple machines or virtual machines. However, communication between nodes introduces additional overhead through operations such as scattering, broadcasting, and gathering data.
-
-### CUDA Execution
-
-CUDA provides massive parallelism by assigning matrix calculations to a large number of GPU threads. For this compute-intensive workload, this results in a substantial reduction in execution time.
-
----
-
-## 📐 Performance Metrics
-
-### Speedup
-
-Speedup is calculated using:
-
-```text
-Speedup = Sequential Execution Time / Parallel Execution Time
-```
-
-### Parallel Efficiency
-
-```text
-Efficiency = (Speedup / Number of Processing Units) × 100
-```
-
-These metrics are used to quantify the benefit obtained from parallel execution.
-
----
-
-## 🧪 Correctness Verification
-
-Since both input matrices contain only `1.0`, every element of the resulting matrix should be:
-
-```text
-4000.00
-```
-
-The implementations were checked using:
-
-```text
-C[0][0] = 4000.00
-```
-
-Matching verification values across the implementations demonstrate that the different execution models perform the same mathematical operation correctly.
-
----
-
-## 🛠️ Technologies Used
-
-| Technology | Purpose                                     |
-| ---------- | ------------------------------------------- |
-| C          | Sequential and parallel CPU implementations |
-| OpenMP     | Shared-memory CPU parallelism               |
-| MPI        | Distributed-memory computation              |
-| CUDA       | GPU acceleration                            |
-| Ubuntu     | MPI virtual-machine environment             |
-| NVIDIA GPU | CUDA execution                              |
-| `htop`     | CPU utilization monitoring                  |
-
----
-
-## 🚀 Key Takeaways
-
-* Matrix multiplication is highly suitable for parallel computing.
-* OpenMP can significantly reduce execution time on multi-core CPUs.
-* MPI enables distributed computation across multiple systems.
-* MPI performance can be affected by network communication overhead.
-* CUDA can exploit massive GPU parallelism for compute-intensive workloads.
-* Using the same input and verification condition makes cross-platform correctness testing straightforward.
-
----
-
-## 📸 Experiment Evidence
-
-The repository contains screenshots demonstrating:
-
-* Sequential execution
-* OpenMP CPU utilization
-* MPI network connectivity
-* MPI message passing
-* MPI matrix multiplication
-* Performance comparison graphs
-
-These provide experimental evidence for the measured results.
-
----
-
-## 👨‍💻 Project Information
-
-**Project:** Parallel Matrix Multiplication — Performance Analysis
-**Course:** Parallel & GPU Computing
-**Workload:** 4000 × 4000 Matrix Multiplication
-**Approaches:** Sequential, OpenMP, MPI, CUDA
-**Status:** Completed
-
----
-
-## 📄 Conclusion
-
-This project demonstrates how the same computational problem can behave differently under sequential, shared-memory, distributed-memory, and GPU-based execution models.
-
-By implementing and benchmarking all four approaches, the experiment provides a practical understanding of **parallelism, scalability, communication overhead, GPU acceleration, and performance measurement**.
-
-The results confirm the importance of selecting an appropriate computing architecture based on the nature of the workload and available hardware resources.
+**Maintained by Sammed Patil**  
+[View the complete GitHub repository](https://github.com/sammed027/PGC_lab)
